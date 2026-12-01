@@ -256,9 +256,11 @@ int centro_origen;
 
 void extraerVentaEnCentro(CentroVenta &c)
 {
-    if (extraida == true) return;           // ya la hemos extraido de otro centro
+    if (extraida == true)
+    {
+        return;
+    }
 
-    // 1. Contar cuantas ventas tiene la lista
     int n = 0;
     c.lista_ventas->esCabeza();
     while (c.lista_ventas->esActual())
@@ -267,7 +269,6 @@ void extraerVentaEnCentro(CentroVenta &c)
         c.lista_ventas->esSiguiente();
     }
 
-    // 2. Dar una vuelta completa: sacar por el principio, reinsertar por el final
     for (int i = 0; i < n; i++)
     {
         c.lista_ventas->esCabeza();
@@ -276,7 +277,7 @@ void extraerVentaEnCentro(CentroVenta &c)
 
         if (extraida == false && v.id_venta == id_venta_extraer)
         {
-            extraida = true;                // la guardamos y NO la reinsertamos
+            extraida = true;
             venta_extraida = v;
             centro_origen = c.id_centro;
         }
@@ -292,7 +293,7 @@ void extraerVenta(ArbolABB &arb)
     cout << "Introduzca el ID de la venta a extraer: ";
     cin >> id_venta_extraer;
 
-    extraida = false;                       // reiniciar antes de buscar
+    extraida = false;
     arb.InOrden(extraerVentaEnCentro);
 
     if (extraida == false)
@@ -315,15 +316,14 @@ void trasladarVenta(ArbolABB &arb)
     cout << "Introduzca el ID del centro de destino: ";
     cin >> id_destino;
 
-    // 1. Comprobar que el centro de destino existe
+
     if (arb.Buscar(id_destino) == false)
     {
         cout << "No existe el centro de destino. No se realiza el traslado." << endl;
         return;
     }
-    CentroVenta *destino = arb.DatoActual();   // guardamos el centro destino
+    CentroVenta *destino = arb.DatoActual();
 
-    // 2. Comprobar que la venta existe (sin modificar nada)
     id_venta_buscada = id_venta;
     encontrada = false;
     arb.InOrden(buscarVentaEnCentro);
@@ -334,19 +334,19 @@ void trasladarVenta(ArbolABB &arb)
         return;
     }
 
-    // 3. Comprobar que origen y destino no son el mismo centro
+
     if (venta_encontrada.id_centro == id_destino)
     {
         cout << "El origen y el destino son el mismo centro. No se realiza el traslado." << endl;
         return;
     }
 
-    // 4. Extraer la venta de su centro de origen
+
     id_venta_extraer = id_venta;
     extraida = false;
     arb.InOrden(extraerVentaEnCentro);
 
-    // 5. Actualizar su id_centro e insertarla al final de la lista destino
+
     venta_extraida.id_centro = id_destino;
     destino->lista_ventas->insertarNodo(venta_extraida, 'f');
 
