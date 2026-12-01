@@ -47,6 +47,8 @@ void mostrarCentro(CentroVenta &c);
 void mostrarVenta(Venta v);
 void insertarCentro(ArbolABB &arb);
 void borrarCentro(ArbolABB &arb);
-
+void mostrarVentasCentro(ArbolABB &arb);
+void buscarVentaEnCentro(CentroVenta &c);
+void buscarVenta(ArbolABB &arb);
 
 #endif // NAPOLI_H_INCLUDED

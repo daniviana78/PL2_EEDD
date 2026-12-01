@@ -17,7 +17,7 @@ void generarCentros(ArbolABB &arb, int ids[])
         CentroVenta c;
 
         c.id_centro = 100 + (rand() % 900);
-        while (arb.Buscar(c.id_centro))
+        while (arb.Buscar(c.id_centro) == true)
         {
             c.id_centro = 100 + rand() % 900;
         }
@@ -65,7 +65,7 @@ void mostrarCentro(CentroVenta &c)
     int n_ventas = 0;
 
     c.lista_ventas->esCabeza();
-    while (c.lista_ventas->esActual())
+    while (c.lista_ventas->esActual() == true)
     {
         n_ventas++;
         c.lista_ventas->esSiguiente();
@@ -106,7 +106,7 @@ void insertarCentro(ArbolABB &arb)
     cout << "Introduce el ID: ";
     cin >> id;
 
-    if (arb.Buscar(id) != NULL)
+    if (arb.Buscar(id)==true)
     {
         cout << "Error: Ya existe un centro con ese id " << endl;
         return;
@@ -128,18 +128,122 @@ void borrarCentro(ArbolABB &arb)
     cout << "Introduce el ID del centro que quieres borrar: ";
     cin >> id;
 
-    CentroVenta *c = arb.Buscar(id);
-    if (c == NULL)
+
+    if (arb.Buscar(id)==false)
     {
         cout << "Error: No existe ningun centro con ese id" << endl;
         return;
     }
 
-    while (!c->lista_ventas->listaVacia())
-    {
-        c->lista_ventas->borrarNodo('p');
-    }
-    delete c-> lista_ventas;
+    else{
 
-    arb.Borrar(id);
+        CentroVenta *c = arb.DatoActual();
+        delete c->lista_ventas;
+        arb.Borrar(id);
+    }
+
+
+}
+
+void mostrarVentasCentro(ArbolABB &arb){
+
+        int id_centro;
+        cout << "Introduzca el ID del centro: " << endl;
+        cin >> id_centro;
+
+        if (arb.Buscar(id_centro) == false){
+
+            cout << "No existe ningun centro con ese ID.";
+        }
+
+        else{
+
+            CentroVenta *c= arb.DatoActual();
+
+            cout << endl << "CENTRO " << c->id_centro << " - " << c->localidad << endl;
+
+            if (c->lista_ventas->listaVacia())
+            {
+                cout << "El centro no tiene ventas." << endl;
+                return;
+            }
+
+            cout << setw(9)  << "Venta"
+                 << setw(8)  << "Pizza"
+                 << setw(15) << "Categoria"
+                 << setw(11) << "Unidades"
+                 << setw(11) << "Fecha" << endl;
+            cout << "------------------------------------------------------" << endl;
+
+            c->lista_ventas->esCabeza();
+
+            while(c->lista_ventas->esActual() == true){
+
+                Venta v= c->lista_ventas->valorActual();
+
+                string fecha = "";
+                if (v.fecha_venta.dia < 10)
+                {
+                    fecha = fecha + "0";
+                }
+                fecha = fecha + to_string(v.fecha_venta.dia) + "-";
+                if (v.fecha_venta.mes < 10)
+                {
+                    fecha = fecha + "0";
+
+                }
+                fecha = fecha + to_string(v.fecha_venta.mes) + "-" + to_string(v.fecha_venta.anio);
+
+                cout << setw(9) << v.id_venta
+                     << setw(8) << v.cod_pizza
+                     << setw(15) << v.categoria
+                     << setw(11) << v.unidades
+                     << setw(11) << fecha << endl;
+
+                c->lista_ventas->esSiguiente();
+
+            }
+
+        }
+
+}
+
+string id_venta_buscada;
+bool encontrada = false;
+Venta venta_encontrada;
+
+void buscarVentaEnCentro(CentroVenta &c)
+{
+    c.lista_ventas->esCabeza();
+    while (c.lista_ventas->esActual() && encontrada == false)
+    {
+        Venta v = c.lista_ventas->valorActual();
+        if (v.id_venta == id_venta_buscada)
+        {
+            encontrada = true;
+            venta_encontrada = v;
+        }
+        c.lista_ventas->esSiguiente();
+    }
+}
+
+void buscarVenta(ArbolABB &arb)
+{
+    cout << "Introduzca el ID de la venta: ";
+    cin >> id_venta_buscada;
+
+    arb.InOrden(buscarVentaEnCentro);
+
+    if (encontrada == false)
+    {
+        cout << "La venta " << id_venta_buscada << " no existe." << endl;
+        return;
+    }
+
+    cout << "|" << setw(10) << "ID Centro" << "|" << setw(9) << "ID Venta" << "|"
+         << setw(8) << "Pizza" << "|" << setw(12) << "Categoria" << "|"
+         << setw(9) << "Unidades" << "|" << setw(11) << "Fecha" << "|" << endl;
+    cout << "------------------------------------------------------------------" << endl;
+
+    mostrarVenta(venta_encontrada);
 }

@@ -42,9 +42,10 @@ int main()
 
     for (int i = 0; i < N_VENTAS; i++)
     {
-        CentroVenta *c = arbol.Buscar(ventas[i].id_centro);
-        if (c != NULL)
+        if (arbol.Buscar(ventas[i].id_centro) == true){
+            CentroVenta *c = arbol.DatoActual();
             c->lista_ventas->insertarNodo(ventas[i], 'f');
+        }
     }
 
     cout << endl << "Ventas distribuidas. Estado del arbol:" << endl;
@@ -57,6 +58,8 @@ int main()
         cout << "Opciones disponibles:" << endl;
         cout << "1- Insertar un centro." << endl;
         cout << "2- Borrar un centro." << endl;
+        cout << "3- Mostrar las ventas de un centro." << endl;
+        cout << "4- Buscar una venta." << endl;
         cout << "0- Salir del programa." << endl;
         cout << "Seleccione una opcion del menu: ";
         cin >> opcion;
@@ -68,6 +71,12 @@ int main()
                 break;
             case 2:
                 borrarCentro(arbol);
+                break;
+            case 3:
+                mostrarVentasCentro(arbol);
+                break;
+            case 4:
+                buscarVenta(arbol);
                 break;
             case 0:
                 cout << "Saliendo del programa" << endl;

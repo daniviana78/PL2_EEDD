@@ -161,17 +161,17 @@ void ArbolABB::PostOrden(void (*func)(CentroVenta&), NodoArbol *nodo, bool r)
 }
 
 // Buscar un valor en el árbol
-CentroVenta* ArbolABB::Buscar(const int dat)
+bool ArbolABB::Buscar(const int dat)
 {
    actual = raiz;
 
    // Todavía puede aparecer, ya que quedan nodos por mirar
    while(!Vacio(actual)) {
-      if(dat == actual->dato.id_centro) return &actual->dato; // int encontrado
+      if(dat == actual->dato.id_centro) return true; // int encontrado
       else if(dat > actual->dato.id_centro) actual = actual->derecho; // Seguir
       else if(dat < actual->dato.id_centro) actual = actual->izquierdo;
    }
-   return NULL; // No está en árbol
+   return false; // No está en árbol
 }
 
 // Calcular la altura del nodo que contiene el int dat
@@ -237,4 +237,11 @@ void ArbolABB::auxAltura(NodoArbol *nodo, int a)
 void Mostrar(int &d)
 {
    cout << d << ",";
+}
+
+// Devuelve el dato del nodo actual (AÑADIDO PARA BUSCAR CENTROS)
+CentroVenta* ArbolABB::DatoActual()
+{
+   if (actual == NULL) return NULL;
+   return &actual->dato;
 }

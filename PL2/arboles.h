@@ -40,7 +40,9 @@ class ArbolABB
         // Borrar un elemento del árbol:
         void Borrar(const int dat);
         // Función de búsqueda:
-        CentroVenta* Buscar(const int dat);
+        bool Buscar(const int dat);
+        // Función que devuelve un dato buscado previamente
+        CentroVenta* DatoActual();
         // Comprobar si el árbol está vacío:
         bool Vacio(NodoArbol *r);
         // Comprobar si es un nodo hoja:
