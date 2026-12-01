@@ -239,7 +239,7 @@ void Mostrar(int &d)
    cout << d << ",";
 }
 
-// Devuelve el dato del nodo actual (AÑADIDO PARA BUSCAR CENTROS)
+// Devuelve el dato del nodo actual
 CentroVenta* ArbolABB::DatoActual()
 {
    if (actual == NULL) return NULL;

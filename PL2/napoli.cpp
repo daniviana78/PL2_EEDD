@@ -249,7 +249,7 @@ void buscarVenta(ArbolABB &arb)
 }
 
 string id_venta_extraer;
-bool extraida = false;
+bool extraida;
 Venta venta_extraida;
 int centro_origen;
 
