@@ -353,3 +353,28 @@ void trasladarVenta(ArbolABB &arb)
     cout << "Venta " << id_venta << " trasladada del centro " << centro_origen
          << " al centro " << id_destino << "." << endl;
 }
+
+void mostrarEstadisticasCentro(CentroVenta &c){
+
+    int n_ventas= 0;
+    int n_pizzas= 0;
+    int unidades_pizza[8] = {0,0,0,0,0,0,0,0};
+
+    c.lista_ventas->esCabeza();
+    while (c.lista_ventas->esActual())
+    {
+        Venta v= c.lista_ventas->valorActual()
+
+        n_ventas++;
+        n_pizzas+= v.unidades;
+
+        string codigo_venta= v.cod_pizza;
+
+        int posicion = (v.cod_pizza[3] - '0') - 1;
+        unidades_pizza[posicion] += v.unidades;
+
+        c.lista_ventas->esSiguiente();
+
+    }
+
+}
