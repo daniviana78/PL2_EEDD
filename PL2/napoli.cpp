@@ -355,6 +355,87 @@ void trasladarVenta(ArbolABB &arb)
          << " al centro " << id_destino << "." << endl;
 }
 
+string codigos[] = {"NP01", "NP02", "NP03", "NP04", "NP05", "NP06", "NP07", "NP08"};
+string nombres[] = {"Margarita", "Marinara", "Barbacoa", "Pollo BBQ", "Vegetal", "Espinacas", "Cuatro quesos", "Gorgonzola"};
+int unidades_pizza_tipo[8] = {0,0,0,0,0,0,0,0};
+int n_pizzas_mayor = 0;
+int id_centro_mayor = 0;
+string localidad_centro_mayor = "";
+int total_ventas = 0;
+int total_pizzas = 0;
+
+void mostrarEstadisticasCentro(CentroVenta &c){
+
+    int n_ventas_centro = 0;
+    int n_pizzas_centro = 0;
+
+    c.lista_ventas->esCabeza();
+    while (c.lista_ventas->esActual())
+    {
+        Venta v = c.lista_ventas->valorActual();
+
+        n_ventas_centro++;
+        n_pizzas_centro += v.unidades;
+
+        for (int i = 0; i < 8; i++){
+
+            if (v.cod_pizza == codigos[i])
+            {
+                unidades_pizza_tipo[i] += v.unidades;
+            }
+        }
+        c.lista_ventas->esSiguiente();
+    }
+
+    cout << "Centro " << c.id_centro << " - " << c.localidad << ": " << n_pizzas_centro << " pizzas vendidas" << endl;
+
+    total_ventas += n_ventas_centro;
+    total_pizzas += n_pizzas_centro;
+
+    if (n_pizzas_centro > n_pizzas_mayor){
+
+        n_pizzas_mayor = n_pizzas_centro;
+        id_centro_mayor = c.id_centro;
+        localidad_centro_mayor = c.localidad;
+    }
+}
+
+void mostrarEstadisticas(ArbolABB &arb){
+
+    for (int i = 0; i < 8; i++){
+        unidades_pizza_tipo[i] = 0;
+    }
+    n_pizzas_mayor = 0;
+    id_centro_mayor = 0;
+    localidad_centro_mayor = "";
+    total_ventas = 0;
+    total_pizzas = 0;
+
+    cout << endl << "ESTADISTICAS" << endl;
+    arb.InOrden(mostrarEstadisticasCentro);
+
+    cout << endl << "Total de ventas: " << total_ventas << endl;
+
+    if (total_pizzas == 0){
+
+        cout << "No hay ventas, por lo que no es posible determinar la pizza mas vendida ni el centro con mas pizzas." << endl;
+        return;
+    }
+
+    int mejor = 0;
+    for (int i = 1; i < 8; i++)
+    {
+        if (unidades_pizza_tipo[i] > unidades_pizza_tipo[mejor]){
+            mejor = i;
+        }
+    }
+
+    string pizza_mas_vendida = codigos[mejor];
+
+    cout << "Pizza mas vendida: " << pizza_mas_vendida << " - " << nombres[mejor] << " (" << unidades_pizza_tipo[mejor] << " unidades)" << endl;
+    cout << "Centro con mas pizzas vendidas: " << id_centro_mayor << " - " << localidad_centro_mayor << " (" << n_pizzas_mayor << " pizzas)" << endl;
+}
+
 int total_centros;
 int pos_actual;
 int pos_elegida;

@@ -17,14 +17,14 @@
 
 1795436529 c:\users\dani viana\documents\github\pl2_eedd\pl2\napoli.h
 
-1796079372 source:c:\users\user\documents\github\pl2_eedd\pl2\arboles.cpp
+1796506689 source:c:\users\user\documents\github\pl2_eedd\pl2\arboles.cpp
 	"arboles.h"
 
 1796060047 c:\users\user\documents\github\pl2_eedd\pl2\arboles.h
 	<iostream>
 	"napoli.h"
 
-1796084358 c:\users\user\documents\github\pl2_eedd\pl2\napoli.h
+1796507575 c:\users\user\documents\github\pl2_eedd\pl2\napoli.h
 	<iostream>
 	<iomanip>
 	<string>
@@ -53,7 +53,7 @@
 	"arboles.h"
 	"listas_dobles.h"
 
-1796084631 source:c:\users\user\documents\github\pl2_eedd\pl2\napoli.cpp
+1796507575 source:c:\users\user\documents\github\pl2_eedd\pl2\napoli.cpp
 	<iostream>
 	"napoli.h"
 	"listas_dobles.h"
