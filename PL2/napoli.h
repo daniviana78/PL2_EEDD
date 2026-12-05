@@ -53,5 +53,8 @@ void buscarVenta(ArbolABB &arb);
 void extraerVentaEnCentro(CentroVenta &c);
 void extraerVenta(ArbolABB &arb);
 void trasladarVenta(ArbolABB &arb);
+void contarCentro(CentroVenta &c);
+void elegirCentro(CentroVenta &c);
+void generarNuevasVentas(ArbolABB &arb, int &contador);
 
 #endif // NAPOLI_H_INCLUDED

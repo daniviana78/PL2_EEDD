@@ -322,6 +322,7 @@ void trasladarVenta(ArbolABB &arb)
         cout << "No existe el centro de destino. No se realiza el traslado." << endl;
         return;
     }
+
     CentroVenta *destino = arb.DatoActual();
 
     id_venta_buscada = id_venta;
@@ -352,4 +353,73 @@ void trasladarVenta(ArbolABB &arb)
 
     cout << "Venta " << id_venta << " trasladada del centro " << centro_origen
          << " al centro " << id_destino << "." << endl;
+}
+
+int total_centros;
+int pos_actual;
+int pos_elegida;
+int id_elegido;
+
+void contarCentro(CentroVenta &c)
+{
+    total_centros++;
+}
+
+void elegirCentro(CentroVenta &c)
+{
+    if (pos_actual == pos_elegida)
+    {
+        id_elegido = c.id_centro;
+    }
+    pos_actual++;
+}
+
+void generarNuevasVentas(ArbolABB &arb, int &contador)
+{
+    // 1. Contar cuantos centros existen ahora mismo
+    total_centros = 0;
+    arb.InOrden(contarCentro);
+
+    if (total_centros == 0)
+    {
+        cout << "No hay centros, no se pueden generar ventas." << endl;
+        return;
+    }
+
+    // 2. Generar las ventas, cada una para un centro existente
+    Venta ventas[N_VENTAS];
+
+    cout << endl << "Ventas nuevas:" << endl;
+    cout << "|" << setw(10) << "ID Centro" << "|" << setw(9) << "ID Venta" << "|"
+         << setw(8) << "Pizza" << "|" << setw(12) << "Categoria" << "|"
+         << setw(9) << "Unidades" << "|" << setw(11) << "Fecha" << "|" << endl;
+    cout << "------------------------------------------------------------------" << endl;
+
+    for (int i = 0; i < N_VENTAS; i++)
+    {
+        pos_elegida = rand() % total_centros;   // posicion aleatoria entre los centros
+        pos_actual = 0;
+        arb.InOrden(elegirCentro);              // id_elegido = id del centro en esa posicion
+
+        ventas[i] = generarVenta(id_elegido, contador);
+        contador++;
+        mostrarVenta(ventas[i]);
+    }
+
+    // 3. Esperar Enter y distribuir
+    cout << "Pulse Enter para distribuir las ventas";
+    cin.ignore();
+    cin.get();
+
+    for (int i = 0; i < N_VENTAS; i++)
+    {
+        if (arb.Buscar(ventas[i].id_centro) == true)
+        {
+            CentroVenta *c = arb.DatoActual();
+            c->lista_ventas->insertarNodo(ventas[i], 'f');
+        }
+    }
+
+    cout << endl << "Ventas distribuidas. Estado del arbol:" << endl;
+    arb.InOrden(mostrarCentro);
 }

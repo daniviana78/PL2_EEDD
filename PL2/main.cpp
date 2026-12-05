@@ -62,6 +62,7 @@ int main()
         cout << "4- Buscar una venta." << endl;
         cout << "5- Extraer una venta." << endl;
         cout << "6- Trasladar una venta a otro centro." << endl;
+        cout << "8- Generar y distribuir nuevas ventas." << endl;
         cout << "0- Salir del programa." << endl;
         cout << "Seleccione una opcion del menu: ";
         cin >> opcion;
@@ -85,6 +86,9 @@ int main()
                 break;
             case 6:
                 trasladarVenta(arbol);
+                break;
+            case 8:
+                generarNuevasVentas(arbol, contador);
                 break;
             case 0:
                 cout << "Saliendo del programa" << endl;
