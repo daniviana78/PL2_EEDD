@@ -117,8 +117,9 @@ void insertarCentro(ArbolABB &arb)
     cin >> localidad;
 
     CentroVenta nuevo;
-    nuevo.id_centro = id;
-    nuevo.localidad = localidad;
+    nuevo.id_centro= id;
+    nuevo.localidad= localidad;
+    nuevo.lista_ventas= new Lista();
     arb.Insertar(nuevo);
 
 }
@@ -209,7 +210,7 @@ void mostrarVentasCentro(ArbolABB &arb){
 }
 
 string id_venta_buscada;
-bool encontrada = false;
+bool encontrada;
 Venta venta_encontrada;
 
 void buscarVentaEnCentro(CentroVenta &c)
@@ -229,7 +230,8 @@ void buscarVentaEnCentro(CentroVenta &c)
 
 void buscarVenta(ArbolABB &arb)
 {
-    cout << "Introduzca el ID de la venta: ";
+    encontrada= false;
+    cout << "Introduzca el ID de la venta: " << endl;
     cin >> id_venta_buscada;
 
     arb.InOrden(buscarVentaEnCentro);
@@ -387,7 +389,7 @@ void mostrarEstadisticasCentro(CentroVenta &c){
         c.lista_ventas->esSiguiente();
     }
 
-    cout << "Centro " << c.id_centro << " - " << c.localidad << ": " << n_pizzas_centro << " pizzas vendidas" << endl;
+    cout << "Centro " << c.id_centro << " - " << c.localidad << ": " << n_ventas_centro << " ventas, " << n_pizzas_centro << " pizzas vendidas" << endl;
 
     total_ventas += n_ventas_centro;
     total_pizzas += n_pizzas_centro;
@@ -457,7 +459,6 @@ void elegirCentro(CentroVenta &c)
 
 void generarNuevasVentas(ArbolABB &arb, int &contador)
 {
-    // 1. Contar cuantos centros existen ahora mismo
     total_centros = 0;
     arb.InOrden(contarCentro);
 
@@ -467,7 +468,6 @@ void generarNuevasVentas(ArbolABB &arb, int &contador)
         return;
     }
 
-    // 2. Generar las ventas, cada una para un centro existente
     Venta ventas[N_VENTAS];
 
     cout << endl << "Ventas nuevas:" << endl;
@@ -478,17 +478,16 @@ void generarNuevasVentas(ArbolABB &arb, int &contador)
 
     for (int i = 0; i < N_VENTAS; i++)
     {
-        pos_elegida = rand() % total_centros;   // posicion aleatoria entre los centros
+        pos_elegida = rand() % total_centros;
         pos_actual = 0;
-        arb.InOrden(elegirCentro);              // id_elegido = id del centro en esa posicion
+        arb.InOrden(elegirCentro);
 
         ventas[i] = generarVenta(id_elegido, contador);
         contador++;
         mostrarVenta(ventas[i]);
     }
 
-    // 3. Esperar Enter y distribuir
-    cout << "Pulse Enter para distribuir las ventas";
+    cout << "Pulse Enter para distribuir las ventas" << endl;
     cin.ignore();
     cin.get();
 

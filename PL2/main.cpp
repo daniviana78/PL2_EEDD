@@ -95,7 +95,7 @@ int main()
                 generarNuevasVentas(arbol, contador);
                 break;
             case 0:
-                cout << "Saliendo del programa" << endl;
+                cout << "Saliendo del programa." << endl;
                 break;
             default:
                 cout << "Opcion no valida." << endl;

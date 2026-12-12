@@ -33,6 +33,7 @@ void ArbolABB::Podar(NodoArbol* &nodo)
    if(nodo) {
       Podar(nodo->izquierdo); // Podar izquierdo
       Podar(nodo->derecho);   // Podar derecho
+      delete nodo->dato.lista_ventas;
       delete nodo;            // Eliminar nodo
       nodo = NULL;
    }
@@ -239,7 +240,6 @@ void Mostrar(int &d)
    cout << d << ",";
 }
 
-// Devuelve el dato del nodo actual (AÑADIDO PARA BUSCAR CENTROS)
 CentroVenta* ArbolABB::DatoActual()
 {
    if (actual == NULL) return NULL;
